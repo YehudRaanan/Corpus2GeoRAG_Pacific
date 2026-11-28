@@ -28,8 +28,9 @@ foreach ($pipelineName in $pipelineEnvNames) { $pipelinePreviousEnv[$pipelineNam
 try {
     $env:PYTHONPATH = (@($pipelineConfig.code_root,(Join-Path $pipelineFolder 'runtime_shims')) + @($pipelineConfig.runtime.python_paths) + @($pipelinePreviousEnv['PYTHONPATH'])) -join [IO.Path]::PathSeparator
     $env:PYTHONDONTWRITEBYTECODE='1'; $env:PYTHONIOENCODING='utf-8'; $env:RAPIDFUZZ_IMPLEMENTATION='python'
-    $pipelineBootstrap = "import sys,runpy; sys.addaudithook(lambda e,a: (_ for _ in ()).throw(RuntimeError('Offline pipeline blocked network acquisition')) if e=='socket.connect' else None); sys.argv=[sys.argv[1],sys.argv[2]]; runpy.run_path(sys.argv[0],run_name='__main__')"
-    & $pipelineConfig.runtime.python_executable -B -c $pipelineBootstrap $pipelineEntry $pipelineArgument
+    $pipelineRuntimePaths = @($pipelineConfig.code_root) + @($pipelineConfig.runtime.python_paths)
+    $pipelineBootstrap = "import sys; sys.path[:]=sys.argv[3:]; import runpy; sys.addaudithook(lambda e,a: (_ for _ in ()).throw(RuntimeError('Offline pipeline blocked network acquisition')) if e=='socket.connect' else None); sys.argv=[sys.argv[1],sys.argv[2]]; runpy.run_path(sys.argv[0],run_name='__main__')"
+    & $pipelineConfig.runtime.python_executable -B -c $pipelineBootstrap $pipelineEntry $pipelineArgument @pipelineRuntimePaths
     $pipelineExitCode=$LASTEXITCODE
 } finally {
     foreach ($pipelineName in $pipelineEnvNames) { [Environment]::SetEnvironmentVariable($pipelineName,$pipelinePreviousEnv[$pipelineName],'Process') }

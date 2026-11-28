@@ -1,4 +1,7 @@
 /Data/external/
 /GG_Data/mapping/outputs/
+/GG_Data/agent_export/cache/
+/GG_Data/agent_export/outputs/
 __pycache__/
 *.pyc
+.env

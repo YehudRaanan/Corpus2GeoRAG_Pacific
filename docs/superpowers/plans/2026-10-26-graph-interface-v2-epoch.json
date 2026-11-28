@@ -1,0 +1,325 @@
+{
+  "plan_version": "v3-code-only",
+  "epoch_version": "0.5.2",
+  "basis": "Model supplied minutes, not empirically calibrated; single owner sequential execution; 1 Epoch day = 480 work minutes. Approval and environment waits excluded. Independent task variability is an assumption.",
+  "tasks": [
+    {
+      "id": "T1",
+      "name": "Isolate and verify code baseline",
+      "optimistic_minutes": 5,
+      "most_likely_minutes": 8,
+      "pessimistic_minutes": 12,
+      "owner": "Codex",
+      "dependencies": [],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    },
+    {
+      "id": "T2",
+      "name": "Export dates with precision and calendar",
+      "optimistic_minutes": 15,
+      "most_likely_minutes": 25,
+      "pessimistic_minutes": 45,
+      "owner": "Codex",
+      "dependencies": [
+        "T1"
+      ],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    },
+    {
+      "id": "T3",
+      "name": "Export validated inline WKT",
+      "optimistic_minutes": 10,
+      "most_likely_minutes": 18,
+      "pessimistic_minutes": 30,
+      "owner": "Codex",
+      "dependencies": [
+        "T2"
+      ],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    },
+    {
+      "id": "T4",
+      "name": "Ambiguity and unresolved population report code",
+      "optimistic_minutes": 8,
+      "most_likely_minutes": 15,
+      "pessimistic_minutes": 25,
+      "owner": "Codex",
+      "dependencies": [
+        "T3"
+      ],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    },
+    {
+      "id": "T5",
+      "name": "Local Agent compatibility and compact tool output",
+      "optimistic_minutes": 15,
+      "most_likely_minutes": 25,
+      "pessimistic_minutes": 45,
+      "owner": "Codex",
+      "dependencies": [
+        "T4"
+      ],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    },
+    {
+      "id": "T6",
+      "name": "Fixture-only regression and integrity checks",
+      "optimistic_minutes": 5,
+      "most_likely_minutes": 8,
+      "pessimistic_minutes": 15,
+      "owner": "Codex",
+      "dependencies": [
+        "T5"
+      ],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    },
+    {
+      "id": "T7",
+      "name": "Interface documentation and code handoff",
+      "optimistic_minutes": 4,
+      "most_likely_minutes": 6,
+      "pessimistic_minutes": 12,
+      "owner": "Codex",
+      "dependencies": [
+        "T6"
+      ],
+      "active_work_actual_minutes": null,
+      "environment_wait_actual_minutes": null
+    }
+  ],
+  "pert": {
+    "ok": true,
+    "data": {
+      "optimistic": 1.0333333333333334,
+      "mostLikely": 1.75,
+      "pessimistic": 3.066666666666667,
+      "expected": 1.85,
+      "variance": 0.11,
+      "stdDeviation": 0.34,
+      "confidence95": [
+        1.17,
+        2.53
+      ],
+      "confidence99": [
+        0.83,
+        2.87
+      ],
+      "unit": "hours",
+      "urgencyCategory": "short",
+      "riskLevel": "medium",
+      "humanReadable": "Expected 1.41\u20132.29 hours (80% confidence interval); point estimate 1.85 hours (ledger-recorded basis; adjustedEstimate 1.65 applies the correction factor). No task_type was supplied, so this interval is derived from the PERT variance (optimistic/most_likely/pessimistic spread) instead of empirical data.",
+      "developerProfile": {
+        "mode": "ai_native",
+        "correctionFactor": 0.89
+      },
+      "adjustedEstimate": 1.65,
+      "rawEstimate": 1.85,
+      "correctionFactor": 1,
+      "n": 0,
+      "interval": {
+        "p50": {
+          "lower": 1.62,
+          "upper": 2.08
+        },
+        "p80": {
+          "lower": 1.41,
+          "upper": 2.29
+        },
+        "p90": {
+          "lower": 1.29,
+          "upper": 2.41
+        },
+        "source": "pert_variance"
+      },
+      "intervalNote": "No task_type was supplied, so this interval is derived from the PERT variance (optimistic/most_likely/pessimistic spread) instead of empirical data.",
+      "basisNote": "Interval and point estimate are on the ledger-recorded basis (raw PERT expected \u00d7 unit factor). adjustedEstimate (1.65 hours) additionally applies the correction factor (0.89) and is display-only \u2014 it is never recorded or calibrated against.",
+      "feedbackRef": "bb0b861e-c8bd-4fb0-953f-d3cd70e6e9dd"
+    }
+  },
+  "critical_path_inputs": [
+    {
+      "name": "T1",
+      "duration": 0.017013888888888887,
+      "predecessors": []
+    },
+    {
+      "name": "T2",
+      "duration": 0.05555555555555556,
+      "predecessors": [
+        "T1"
+      ]
+    },
+    {
+      "name": "T3",
+      "duration": 0.03888888888888889,
+      "predecessors": [
+        "T2"
+      ]
+    },
+    {
+      "name": "T4",
+      "duration": 0.03229166666666667,
+      "predecessors": [
+        "T3"
+      ]
+    },
+    {
+      "name": "T5",
+      "duration": 0.05555555555555556,
+      "predecessors": [
+        "T4"
+      ]
+    },
+    {
+      "name": "T6",
+      "duration": 0.018055555555555554,
+      "predecessors": [
+        "T5"
+      ]
+    },
+    {
+      "name": "T7",
+      "duration": 0.01388888888888889,
+      "predecessors": [
+        "T6"
+      ]
+    }
+  ],
+  "critical_path": {
+    "ok": true,
+    "data": {
+      "critical_path": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7"
+      ],
+      "slack_per_task": {
+        "T1": 0,
+        "T2": 0,
+        "T3": 0,
+        "T4": 0,
+        "T5": 0,
+        "T6": 0,
+        "T7": 0
+      },
+      "total_duration": 0.23,
+      "merge_bias_adjustment": 0,
+      "estimatedHours": 1.85,
+      "estimatedTokenCost": 92500,
+      "feedbackRef": "449b2ae3-81f9-4d80-aba4-18a2ce3f8831"
+    }
+  },
+  "monte_carlo_inputs": [
+    {
+      "name": "T1",
+      "optimistic": 0.010416666666666666,
+      "most_likely": 0.016666666666666666,
+      "pessimistic": 0.025
+    },
+    {
+      "name": "T2",
+      "optimistic": 0.03125,
+      "most_likely": 0.052083333333333336,
+      "pessimistic": 0.09375
+    },
+    {
+      "name": "T3",
+      "optimistic": 0.020833333333333332,
+      "most_likely": 0.0375,
+      "pessimistic": 0.0625
+    },
+    {
+      "name": "T4",
+      "optimistic": 0.016666666666666666,
+      "most_likely": 0.03125,
+      "pessimistic": 0.052083333333333336
+    },
+    {
+      "name": "T5",
+      "optimistic": 0.03125,
+      "most_likely": 0.052083333333333336,
+      "pessimistic": 0.09375
+    },
+    {
+      "name": "T6",
+      "optimistic": 0.010416666666666666,
+      "most_likely": 0.016666666666666666,
+      "pessimistic": 0.03125
+    },
+    {
+      "name": "T7",
+      "optimistic": 0.008333333333333333,
+      "most_likely": 0.0125,
+      "pessimistic": 0.025
+    }
+  ],
+  "monte_carlo": {
+    "ok": true,
+    "data": {
+      "p10": "0.21",
+      "p50": "0.24",
+      "p80": "0.26",
+      "p95": "0.28",
+      "estimatedHours": 1.94,
+      "estimatedCost": 97035.83,
+      "criticalPathProbability": null,
+      "converged": true,
+      "riskEvents": [
+        {
+          "description": "Task \"T2\" exceeded 1.5x PERT expected in 4% of simulations",
+          "probability": 0.04,
+          "impactDays": 0
+        },
+        {
+          "description": "Task \"T5\" exceeded 1.5x PERT expected in 4% of simulations",
+          "probability": 0.04,
+          "impactDays": 0
+        },
+        {
+          "description": "Task \"T7\" exceeded 1.5x PERT expected in 8% of simulations",
+          "probability": 0.08,
+          "impactDays": 0
+        },
+        {
+          "description": "Task \"T6\" exceeded 1.5x PERT expected in 5% of simulations",
+          "probability": 0.05,
+          "impactDays": 0
+        },
+        {
+          "description": "Task \"T4\" exceeded 1.5x PERT expected in 2% of simulations",
+          "probability": 0.02,
+          "impactDays": 0
+        }
+      ],
+      "humanReadable": "Monte Carlo simulation (10000 iterations): Optimistic (p10): 0.21 days. Median (p50): 0.24 days. Conservative (p95): 0.28 days.",
+      "feedbackRef": "7b99fe82-1817-417e-a2c1-eccf7943f506"
+    }
+  },
+  "created_at": {
+    "ok": true,
+    "data": {
+      "iso": "2026-10-26T18:48:12+02:00",
+      "humanReadable": "Monday, October 26, 2026 at 6:48 PM (GMT\u200e+2\u200e)",
+      "timezone": "Asia/Jerusalem",
+      "utcOffset": "+02:00"
+    }
+  },
+  "actuals": {
+    "implementation_started": false,
+    "active_work_minutes": null,
+    "approval_wait_minutes": null,
+    "environment_wait_minutes": null
+  },
+  "planning_note": "Scope correction from owner: code update only, no rerun. Earlier v2 execution estimates are superseded. Epoch computations are estimates, not pipeline execution.",
+  "scope": "Code, focused fixture tests, and directly related interface documentation only. No pipeline execution, existing dataset evaluation, export, package, or generated delivery."
+}

@@ -112,6 +112,94 @@
         "path": "D:\\Projects\\GeoAI-incremental-dev-20261101\\review_treatments\\first_run_input_20261101_v1\\seal.json",
         "sha256": "03cd6fd90d609815c431ea234d9c32f0c10e98287b60d515439f15305b5e4089"
       }
+    },
+    "daniel_partof_20261107_rules_v2": {
+      "data_version": "daniel_partof_20261107_rules_v2",
+      "label": "Fresh Daniel PART_OF 521-page rerun, 2026-11-07",
+      "artifact_kind": "COMMITTED_SIX_TABLE_MODEL_AND_EXPORT",
+      "schema_version": "geoai-six-table-v1",
+      "batch_no": 0,
+      "physical_pages": 521,
+      "processing_units": 521,
+      "admitted_mentions": 106853,
+      "source_pending_mentions": 63655,
+      "source_input_rows": 170508,
+      "all_records_resolved": false,
+      "six_table_model_status": "POPULATED_WITH_UNKNOWN_FIELDS_PRESERVED",
+      "model": {
+        "batch_no": 0,
+        "data_version": "daniel_partof_20261107_rules_v2",
+        "frontier_sha256": "61f0892c0fc32b302c7e43fb8b26aea544ba6742c3f625cdfceac142f0070f61",
+        "parent_batch_no": null,
+        "schema_version": "geoai-six-table-v1",
+        "manifest": {
+          "path": "D:\\Projects\\GeoAI-rules-model-20261107-v2\\daniel_partof_20261107_rules_v2\\batch_000000\\manifest.json",
+          "sha256": "1620bf92a0d8265ab8584fa68d0d1a59aaf361371987e4042bfe0678b9aea536"
+        },
+        "database": {
+          "path": "D:\\Projects\\GeoAI-rules-model-20261107-v2\\daniel_partof_20261107_rules_v2\\batch_000000\\model.sqlite",
+          "sha256": "f242a2724e4e75e127c77de284b535a50ef5509bc87071281cdd829108d1dd48"
+        },
+        "geometry": {
+          "path": "C:\\Users\\User\\GeoAI-rules-run-20261107-v2\\runs\\jobs\\partof521_rules_20261107_v2\\native_model-1\\native\\components\\model\\geometries.parquet",
+          "sha256": "0143946359b6128760aedf61dd5249c37d98bb4594b3ca3007d8d0726b926ec8"
+        },
+        "coverage": {
+          "path": "D:\\Projects\\GeoAI-rules-model-20261107-v2\\daniel_partof_20261107_rules_v2\\batch_000000\\coverage.json",
+          "sha256": "26e2c9297263bef205688ae6ce7dbaad4432fb4b9c226a6f81979b8926ece512"
+        }
+      },
+      "authoritative_handoff": {
+        "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2.run_result.json",
+        "sha256": "7018d37a1a7aca15c4353b0458194a93a5e1d4da6e2164544004af40f264459a"
+      },
+      "upstream_components": {
+        "path": "C:\\Users\\User\\GeoAI-rules-run-20261107-v2\\runs\\jobs\\partof521_rules_20261107_v2\\result.json",
+        "sha256": "02f0b031e9efce1e7d6707566e5c6d5941b9f28df43865dd6e11137c8b3c9da1"
+      },
+      "export_receipt": {
+        "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\private\\readback.json",
+        "sha256": "a056363209af0b78d3de38692ecc7ad4a7480d44ffafcb207e34572c434a491b"
+      },
+      "public_manifest": {
+        "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\model\\manifest.json",
+        "sha256": "b6971ecaec2df1c4f084d6404ac920e1b601ddaf0124d8092de03192c48d9b4a"
+      },
+      "public_model_root": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2",
+      "public_tables": {
+        "entities": {
+          "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\model\\entities.json.gz",
+          "sha256": "2955dde904557d49caf7667f4f9c6fd851ea8dcaa7a0c99fca01e6e1e5e5e55b"
+        },
+        "events": {
+          "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\model\\events.json.gz",
+          "sha256": "3ce58f048104cf19670ffe5e9a232c5e02fec1e02b5aae8297dcba63ab3d7bd8"
+        },
+        "geography": {
+          "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\model\\geography.json.gz",
+          "sha256": "1f0a4ea03162a9a04e69986cc67dab5d5ecb283d162419642a182422c31741ee"
+        },
+        "relations": {
+          "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\model\\relations.json.gz",
+          "sha256": "254532d4fc36ac95ce3900c1335fb91f58c78efc7b23a1089d55f63a0f668759"
+        }
+      },
+      "graph": {
+        "path": "C:\\Users\\User\\GeoAI-rules-export-20261107-v2\\graph.json",
+        "sha256": "1f53999347cc8e08d73ecf1243f5637a84500d477b632e923b902bd495a8432a"
+      },
+      "stored_table_counts": {
+        "Entities": 2660,
+        "Events": 182,
+        "Geography": 510,
+        "Mentions": 106853,
+        "Relations": 10440,
+        "Wiki Pages": 521
+      },
+      "all132_fields_populated": false,
+      "pipeline_complete": false,
+      "consumer_completion_admitted": false,
+      "publication": false
     }
   }
 }
